@@ -77,14 +77,49 @@ Each required function accepts `a0 = array address`, `a1 = element count`, and r
 result in `a0`. The functions use caller-saved temporary registers and do not modify any
 callee-saved `s` register.
 
-## Part 2 — Recursive algorithms
+# Part 2 – Option A: Recursive Merge Sort (RARS)
 
-The required option implemented is **recursive Fibonacci with memoization**. The program
-prints `fib(5) = 5`, `fib(10) = 55`, and `fib(20) = 6765`.
+## Description
+This program implements recursive Merge Sort in RISC-V assembly. It divides an array into smaller subarrays, sorts them recursively, and merges the sorted parts in ascending order.
 
-The +5 bonus is also implemented: **Tower of Hanoi**. It runs for 1, 2, and 3 disks and
-prints every move. Both algorithms make genuine recursive calls and save `ra` and every used
-callee-saved register in a 16-byte-aligned stack frame.
+## Features
+- Uses genuine recursion.
+- Sorts signed integers, including negative values and duplicates.
+- Uses a temporary array during the merge operation.
+- Saves and restores the return address and callee-saved registers with stack frames.
+- Demonstrates the algorithm with three test arrays.
+
+## Function Interface
+The `merge_sort` function accepts the following arguments:
+
+| Register | Purpose |
+|---|---|
+| `a0` | Address of the original array |
+| `a1` | Address of the temporary array |
+| `a2` | Left index of the range to sort |
+| `a3` | Right index of the range to sort |
+
+The left and right indexes are inclusive. For example, an array of 10 elements is sorted by calling `merge_sort` with `a2 = 0` and `a3 = 9`.
+
+## How to Run
+1. Open `part2_merge_sort_rars.s` in RARS.
+2. Click **Assemble**.
+3. Click **Run** (or press F5).
+4. Check the **Run I/O** console for the sorted arrays.
+
+## Expected Output
+```text
+Test 1 - sorted array: -21 -7 -4 0 3 8 8 17 38 99
+Test 2 - sorted array: 1 2 3 4 5
+Test 3 - sorted array: -30 -15 -10 -5 -1 0 2 6 7 20 42 100
+```
+
+## Complexity
+- **Time:** O(n log n)
+- **Auxiliary space:** O(n) for the temporary array, in addition to the recursion stack.
+
+**Simulator:** RARS  
+**Architecture:** RISC-V RV32I
 
 ## Part 3 — Instruction encoding and decoder
 
@@ -107,5 +142,4 @@ For example, in S- and B-type instructions, `[11:7]` is part of the immediate, n
 ## Screenshots
 
 The screenshot folder contains a checklist, not fabricated images. After running the programs
-in RARS, save genuine screenshots showing each program's actual console output. For Part 2,
-show all three Fibonacci results and the Hanoi outputs for N = 1, 2, and 3.
+in RARS, save genuine screenshots showing each program's actual console output.
